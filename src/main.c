@@ -5,6 +5,8 @@
 #include "measurement.h"
 #include "table.h"
 #include "uart.h"
+#include <stdbool.h>
+#include <stdlib.h>
 
 int main(void)
 {
@@ -16,6 +18,8 @@ int main(void)
     table_print_info(&cal);
 
     uint32_t last_ms = HAL_GetTick();
+    bool first = true;
+    int32_t printed_raw = 0;
 
     while (1)
     {
@@ -24,7 +28,12 @@ int main(void)
             last_ms += SAMPLE_PERIOD_MS;
 
             measurement_t m = measurement_take(&cal);
-            table_print_row(&m);
+            if (first || abs((int)m.raw - (int)printed_raw) >= RAW_CHANGE_MIN)
+            {
+                first = false;
+                printed_raw = (int32_t)m.raw;
+                table_print_row(&m);
+            }
         }
     }
 }

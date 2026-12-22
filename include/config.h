@@ -21,6 +21,7 @@
 
 /* ---------- table ---------- */
 #define SAMPLE_PERIOD_MS 100U
+#define RAW_CHANGE_MIN 8 /* print a row only if RAW moved this much (~6 mV) */
 #define HEADER_EVERY_ROWS 20U
 
 #endif
